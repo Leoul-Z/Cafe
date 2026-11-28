@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
+import { Reveal } from "../components/Reveal";
 import { MENU_SECTIONS, MenuCategoryId } from "../data/menuData";
 
 type FilterOption = "all" | MenuCategoryId;
@@ -160,10 +161,8 @@ export function MenuPage() {
           </div>
         ) : (
           filteredSections.map((section) => (
-            <section
-              key={section.id}
-              className="flex w-full flex-col items-start gap-4"
-            >
+            <Reveal key={section.id} className="w-full">
+              <section className="flex w-full flex-col items-start gap-4">
               <div className="flex w-full justify-between border-b-2 border-solid border-ink pb-2 items-baseline gap-4">
                 <h2 className="text-section font-section text-ink">
                   {section.title}
@@ -226,6 +225,7 @@ export function MenuPage() {
                 ))}
               </div>
             </section>
+            </Reveal>
           ))
         )}
       </main>

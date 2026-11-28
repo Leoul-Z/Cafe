@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { XleoLogo } from "./XleoLogo";
 
@@ -10,9 +10,24 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0;
+      setScrollProgress(progress);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <nav className="flex w-full flex-col items-center border-b border-solid border-ink bg-paper">
+    <nav className="sticky top-0 z-30 flex w-full flex-col items-center border-b border-solid border-ink bg-paper/95 backdrop-blur-sm">
       <div className="flex w-full max-w-[1120px] items-center justify-between px-10 py-4 gap-6 mobile:px-5">
         <Link
           to="/"
@@ -86,6 +101,14 @@ export function Navbar() {
           ))}
         </div>
       )}
+
+      {/* Scroll progress indicator */}
+      <div className="h-[2px] w-full bg-transparent">
+        <div
+          className="h-full bg-cobalt transition-[width] duration-75 ease-out"
+          style={{ width: `${scrollProgress * 100}%` }}
+        />
+      </div>
     </nav>
   );
 }

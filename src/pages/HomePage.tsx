@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
+import { Reveal } from "../components/Reveal";
 import { MENU_SECTIONS, MenuCategoryId } from "../data/menuData";
 
 type PreviewCategory = "all" | MenuCategoryId;
@@ -8,6 +9,20 @@ type PreviewCategory = "all" | MenuCategoryId;
 export function HomePage() {
   const [selectedCategory, setSelectedCategory] =
     useState<PreviewCategory>("all");
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const onScroll = () => {
+      setScrollY(Math.min(window.scrollY, 320));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const totalItems = useMemo(
     () => MENU_SECTIONS.reduce((sum, s) => sum + s.items.length, 0),
@@ -37,7 +52,14 @@ export function HomePage() {
           Coffee, drinks
         </h1>
         <div className="flex w-full items-center justify-end gap-8 mobile:justify-between mobile:flex-row-reverse mobile:gap-3">
-          <div className="flex h-44 w-44 flex-none flex-col items-center justify-center gap-1.5 rounded-sm border-2 border-solid border-ink bg-[#ffffff] shadow-[6px_6px_0px_0px_#2340f5] -rotate-6 animate-badge-in hover:rotate-0 hover:scale-[1.03] hover:shadow-[8px_8px_0px_0px_#2340f5] transition-all duration-300 cursor-default mobile:h-24 mobile:w-24 mobile:gap-0.5 mobile:shadow-[4px_4px_0px_0px_#2340f5]">
+          <div
+            style={{
+              transform: `translateY(${scrollY * 0.06}px) rotate(${
+                -6 + scrollY * 0.025
+              }deg)`,
+            }}
+            className="flex h-44 w-44 flex-none flex-col items-center justify-center gap-1.5 rounded-sm border-2 border-solid border-ink bg-[#ffffff] shadow-[6px_6px_0px_0px_#2340f5] animate-badge-in hover:scale-[1.03] hover:shadow-[8px_8px_0px_0px_#2340f5] transition-[box-shadow,transform] duration-200 cursor-default mobile:h-24 mobile:w-24 mobile:gap-0.5 mobile:shadow-[4px_4px_0px_0px_#2340f5]"
+          >
             <svg
               aria-hidden="true"
               className="font-['Archivo'] text-[64px] font-[400] leading-[96px] text-ink mobile:text-[34px] mobile:leading-[51px] mobile:tracking-normal"
@@ -203,50 +225,49 @@ export function HomePage() {
 
         <div
           key={selectedCategory}
-          className="w-full grid grid-cols-4 items-stretch gap-x-6 gap-y-10 animate-fade-up mobile:grid-cols-2 mobile:gap-x-4 mobile:gap-y-8"
+          className="w-full grid grid-cols-4 items-stretch gap-x-6 gap-y-10 mobile:grid-cols-2 mobile:gap-x-4 mobile:gap-y-8"
         >
-          {previewItems.map((item) => (
-            <article
-              key={item.id}
-              className="group flex grow shrink-0 basis-0 flex-col items-start gap-3"
-            >
-              <div className="h-48 w-full flex-none overflow-hidden rounded-sm mobile:h-36">
-                <img
-                  alt={item.name}
-                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                  src={item.image}
-                />
-              </div>
-              <div className="flex w-full flex-col items-start gap-1">
-                <div className="flex w-full items-start justify-between gap-2 mobile:flex-col mobile:gap-0.5">
-                  <span className="text-item font-item text-ink">
-                    {item.name}
-                  </span>
-                  <span className="whitespace-nowrap text-price font-price text-ink">
-                    {item.price}
-                  </span>
+          {previewItems.map((item, idx) => (
+            <Reveal key={item.id} delayMs={idx * 55}>
+              <article className="group flex grow shrink-0 basis-0 flex-col items-start gap-3">
+                <div className="h-48 w-full flex-none overflow-hidden rounded-sm mobile:h-36">
+                  <img
+                    alt={item.name}
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    src={item.image}
+                  />
                 </div>
-                <p className="text-body font-body text-muted">
-                  {item.description}
-                </p>
-                {item.tags.length > 0 && (
-                  <div className="flex items-center gap-1.5 pt-1">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={
-                          tag === "ICED"
-                            ? "text-mono font-mono text-[#ffffff] rounded-sm bg-cobalt px-1.5 py-0.5"
-                            : "text-mono font-mono text-ink rounded-sm border border-solid border-ink px-1.5 py-0.5"
-                        }
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                <div className="flex w-full flex-col items-start gap-1">
+                  <div className="flex w-full items-start justify-between gap-2 mobile:flex-col mobile:gap-0.5">
+                    <span className="text-item font-item text-ink">
+                      {item.name}
+                    </span>
+                    <span className="whitespace-nowrap text-price font-price text-ink">
+                      {item.price}
+                    </span>
                   </div>
-                )}
-              </div>
-            </article>
+                  <p className="text-body font-body text-muted">
+                    {item.description}
+                  </p>
+                  {item.tags.length > 0 && (
+                    <div className="flex items-center gap-1.5 pt-1">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={
+                            tag === "ICED"
+                              ? "text-mono font-mono text-[#ffffff] rounded-sm bg-cobalt px-1.5 py-0.5"
+                              : "text-mono font-mono text-ink rounded-sm border border-solid border-ink px-1.5 py-0.5"
+                          }
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
@@ -263,7 +284,8 @@ export function HomePage() {
       </section>
 
       <section className="flex w-full flex-col items-center bg-ink">
-        <div className="w-full max-w-[1120px] items-start gap-8 px-10 pt-8 pb-4 grid grid-cols-3 mobile:gap-6 mobile:px-5 mobile:pt-8 mobile:pb-4 mobile:grid-cols-1">
+        <Reveal className="w-full max-w-[1120px]">
+          <div className="w-full items-start gap-8 px-10 pt-8 pb-4 grid grid-cols-3 mobile:gap-6 mobile:px-5 mobile:pt-8 mobile:pb-4 mobile:grid-cols-1">
           <div className="flex flex-col items-start gap-2 self-stretch border-t-2 border-solid border-[#ffffff] pt-3">
             <span className="text-mono font-mono text-[#c9c7c4]">
               HOURS (ETHIOPIAN TIME)
@@ -302,6 +324,7 @@ export function HomePage() {
             </span>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <footer className="flex w-full flex-col items-center bg-ink">
