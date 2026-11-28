@@ -48,23 +48,11 @@ export function MenuPage() {
     <div className="flex min-h-screen w-full flex-col items-center bg-paper">
       <Navbar />
       <header className="flex w-full max-w-[1120px] flex-col items-start gap-6 px-10 pt-10 pb-8 mobile:gap-4 mobile:px-5 mobile:py-6">
-        <div className="flex w-full items-end justify-between gap-6 mobile:flex-col mobile:items-start mobile:justify-start mobile:gap-3">
+        <div className="flex w-full items-end justify-between gap-6 mobile:flex-col mobile:items-start mobile:justify-start mobile:gap-4">
           <h1 className="text-display font-display text-ink mobile:text-[72px] mobile:leading-[64px]">
             MENU
           </h1>
-          <p className="max-w-[360px] text-item font-item text-ink pb-3 mobile:pb-0">
-            Lattes, Ethiopian coffee, hot drinks, soft drinks and fresh cakes
-            baked every morning.
-          </p>
-        </div>
-      </header>
-
-      <nav
-        aria-label="Menu filters"
-        className="flex w-full flex-col items-center border-y border-solid border-ink bg-paper sticky top-0 z-10"
-      >
-        <div className="flex w-full max-w-[1120px] items-center gap-4 px-10 py-3 mobile:flex-col mobile:items-start mobile:gap-3 mobile:px-5">
-          <div className="flex h-11 w-72 flex-none items-center gap-2 rounded-sm border-2 border-solid border-ink bg-[#ffffff] px-3 mobile:w-full">
+          <div className="flex h-12 w-80 flex-none items-center gap-2 rounded-sm border-2 border-solid border-ink bg-[#ffffff] px-3.5 mb-2 mobile:mb-0 mobile:w-full">
             <svg
               aria-hidden="true"
               className="font-['Archivo'] text-[18px] font-[400] leading-[27px] text-ink shrink-0"
@@ -101,6 +89,14 @@ export function MenuPage() {
               type="search"
             />
           </div>
+        </div>
+      </header>
+
+      <nav
+        aria-label="Menu filters"
+        className="flex w-full flex-col items-center border-y border-solid border-ink bg-paper sticky top-[74px] z-10"
+      >
+        <div className="flex w-full max-w-[1120px] items-center gap-4 px-10 py-3 mobile:flex-col mobile:items-start mobile:gap-3 mobile:px-5">
           <div className="flex items-center gap-2 grow overflow-x-auto mobile:w-full mobile:flex-none">
             <button
               type="button"
