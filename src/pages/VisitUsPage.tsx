@@ -175,15 +175,6 @@ export function VisitUsPage() {
                 counter.
               </span>
             </div>
-            <div className="flex w-full items-start gap-6 border-b border-dashed border-ink py-3">
-              <span className="w-24 flex-none text-mono font-mono text-ink pt-1">
-                BEANS
-              </span>
-              <span className="text-body font-body text-muted">
-                250g bags of Yirgacheffe, Sidamo and Guji roasted every Tuesday,
-                from ETB 650.
-              </span>
-            </div>
           </div>
         </div>
       </section>
