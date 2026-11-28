@@ -167,9 +167,6 @@ export function MenuPage() {
                 <h2 className="text-section font-section text-ink">
                   {section.title}
                 </h2>
-                <span className="text-mono font-mono text-muted">
-                  {section.subtitle}
-                </span>
               </div>
               <div
                 className={`w-full grid ${

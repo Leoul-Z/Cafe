@@ -174,7 +174,6 @@ export function HomePage() {
         className="flex w-full max-w-[1120px] flex-col items-start gap-6 px-10 pb-20 mobile:gap-5 mobile:px-5 mobile:pb-12"
       >
         <div className="flex w-full flex-col items-start gap-2">
-          <span className="text-mono font-mono text-cobalt">INSTANT MENU</span>
           <div className="flex w-full items-end justify-between border-b-2 border-solid border-ink pb-3 gap-6 mobile:flex-col mobile:items-start mobile:justify-start mobile:gap-3">
             <h2 className="font-['Archivo'] text-[44px] font-[900] leading-[46px] tracking-[-0.03em] text-ink mobile:text-[32px] mobile:leading-[34px]">
               Browse what we pour &amp; bake
