@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI-MENU-CARD-001 · Motion Film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ececec;color:#111;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px;gap:14px}
+.stage{width:100%;max-width:1280px;aspect-ratio:16/9;background:#fff;border:1.2px solid #111;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+svg{width:100%;height:100%;display:block}
+.ctrl{display:flex;align-items:center;gap:12px;width:100%;max-width:1280px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+button{background:#111;color:#fff;border:0;border-radius:999px;padding:7px 16px;font:600 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+input[type=range]{flex:1;accent-color:#111}
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg id="film" viewBox="0 0 1900 1060" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="fhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="0.7" />
+      </pattern>
+    </defs>
+    <g id="cam"></g>
+  </svg>
+</div>
+<div class="ctrl">
+  <button id="toggle">Pause</button>
+  <input id="scrub" type="range" min="0" max="10" step="0.016" value="0">
+  <span id="time">0.00s / 10.00s</span>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const cam = document.getElementById("cam");
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eio = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const eo = (t) => 1 - Math.pow(1 - t, 3);
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+
+const ITEMS = [];
+const reg = (node, start, dur, mode = "d") => {
+  if (mode === "d") {
+    node.setAttribute("pathLength", "1");
+    node.style.strokeDasharray = "1 2";
+    node.style.strokeDashoffset = "1";
+  } else {
+    node.style.opacity = "0";
+  }
+  ITEMS.push({ node, start, dur, mode });
+  return node;
+};
+
+const mk = (tag, attrs = {}, text) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  cam.appendChild(n);
+  return n;
+};
+
+// 1. Sheet & Plan geometry
+reg(mk("rect", { x: 40, y: 30, width: 1820, height: 1000, rx: 14, fill: "none", stroke: "#111", "stroke-width": 1.2 }), 6.8, 0.8, "d");
+
+// Plan view
+const px = 560, py = 140, pw = 540, ph = 180;
+reg(mk("rect", { x: px, y: py, width: pw, height: ph, rx: 16, fill: "#fff", stroke: "#111", "stroke-width": 1.8 }), 0.2, 0.9, "d");
+reg(mk("rect", { x: px + 20, y: py + 28, width: 108, height: 108, rx: 12, fill: "#f3f3f3", stroke: "#111", "stroke-width": 1 }), 0.6, 0.6, "d");
+reg(mk("line", { x1: px + 20, y1: py + 28, x2: px + 128, y2: py + 136, stroke: "#111", "stroke-width": 0.8 }), 1.0, 0.4, "d");
+reg(mk("line", { x1: px + 128, y1: py + 28, x2: px + 20, y2: py + 136, stroke: "#111", "stroke-width": 0.8 }), 1.1, 0.4, "d");
+reg(mk("rect", { x: px + 148, y: py + 28, width: 260, height: 34, rx: 4, fill: "none", stroke: "#444", "stroke-width": 0.8, "stroke-dasharray": "4 3" }), 1.4, 0.5, "f");
+reg(mk("rect", { x: px + 424, y: py + 28, width: 96, height: 34, rx: 17, fill: "#e6e6e6", stroke: "#111", "stroke-width": 1 }), 1.7, 0.5, "d");
+reg(mk("rect", { x: px + 148, y: py + 74, width: 372, height: 42, rx: 4, fill: "none", stroke: "#444", "stroke-width": 0.8, "stroke-dasharray": "4 3" }), 2.2, 0.5, "f");
+reg(mk("rect", { x: px + 148, y: py + 128, width: 92, height: 26, rx: 13, fill: "#e6e6e6", stroke: "#111", "stroke-width": 1 }), 2.5, 0.4, "d");
+
+// Plan dims
+reg(mk("line", { x1: px, y1: py - 24, x2: px + pw, y2: py - 24, stroke: "#111", "stroke-width": 0.8 }), 2.8, 0.5, "d");
+reg(mk("text", { x: px + pw / 2, y: py - 32, "text-anchor": "middle", "font-size": 12, fill: "#111" }, "W (350–640)"), 3.1, 0.4, "f");
+reg(mk("text", { x: px, y: py - 48, "font-size": 12, "letter-spacing": "0.1em", fill: "#111" }, "PLAN VIEW · UI-MENU-CARD-001"), 3.2, 0.4, "f");
+
+// Exploded layer stack (strokes first, fills after)
+const EXPLODED = [];
+const layerSpecs = [
+  ["CANVAS GROUND", 0, "none", "#777"],
+  ["SHADOW ENVELOPE", 44, "url(#fhatch)", "#111"],
+  ["CARD CONTAINER", 88, "#fff", "#111"],
+  ["SLOTS & LEAD Z1", 132, "#f3f3f3", "#111"],
+];
+layerSpecs.forEach(([lbl, z, fill, stroke], idx) => {
+  const g = document.createElementNS(NS, "g");
+  const r = document.createElementNS(NS, "rect");
+  r.setAttribute("x", 0); r.setAttribute("y", 0); r.setAttribute("width", 280); r.setAttribute("height", 130); r.setAttribute("rx", 14);
+  r.setAttribute("fill", fill); r.setAttribute("stroke", stroke); r.setAttribute("stroke-width", "1.4");
+  r.setAttribute("pathLength", "1"); r.style.strokeDasharray = "1 2";
+  g.appendChild(r);
+  cam.appendChild(g);
+  const t = reg(mk("text", { x: 240, y: 780 - z, "text-anchor": "end", "font-size": 10, "letter-spacing": "0.08em", fill: "#333" }, lbl), 4.8 + idx * 0.2, 0.4, "f");
+  EXPLODED.push({ g, r, z, start: 4.1 + idx * 0.18 });
+});
+
+// Variable table (right)
+const rows = [
+  ["S1", "card-outer-pad", "14 PX"],
+  ["S2", "thumb-text-gap", "14 PX"],
+  ["Z1", "mobile-thumb-box", "72 × 72 PX"],
+  ["R1", "card-outer-radius", "16 PX"],
+  ["R2", "thumb-inner-radius", "12 PX"],
+  ["E1", "envelope-top", "12 PX"],
+];
+rows.forEach(([c, v, val], idx) => {
+  const y = 140 + idx * 32;
+  reg(mk("rect", { x: 1280, y, width: 460, height: 32, fill: idx % 2 ? "#fff" : "#f8f8f8", stroke: "#111", "stroke-width": 0.7 }), 6.9 + idx * 0.08, 0.35, "f");
+  reg(mk("text", { x: 1292, y: y + 20, "font-size": 11, "font-weight": 700, fill: "#111" }, c), 7.0 + idx * 0.08, 0.3, "f");
+  reg(mk("text", { x: 1365, y: y + 20, "font-size": 11, fill: "#111" }, v), 7.0 + idx * 0.08, 0.3, "f");
+  reg(mk("text", { x: 1726, y: y + 20, "text-anchor": "end", "font-size": 11, fill: "#111" }, val), 7.0 + idx * 0.08, 0.3, "f");
+});
+
+const CAM_KEYS = [
+  { t: 0, cx: 650, cy: 220, z: 3.4 },
+  { t: 2.1, cx: 680, cy: 225, z: 3.1 },
+  { t: 3.8, cx: 830, cy: 230, z: 1.55 },
+  { t: 5.8, cx: 430, cy: 690, z: 1.45 },
+  { t: 8.0, cx: 950, cy: 530, z: 1.0 },
+  { t: 10.0, cx: 950, cy: 530, z: 0.985 },
+];
+
+function getCam(t) {
+  for (let i = 0; i < CAM_KEYS.length - 1; i++) {
+    const a = CAM_KEYS[i], b = CAM_KEYS[i + 1];
+    if (t <= b.t) {
+      const p = eio(seg(t, a.t, b.t));
+      return {
+        cx: lerp(a.cx, b.cx, p),
+        cy: lerp(a.cy, b.cy, p),
+        z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), p)),
+      };
+    }
+  }
+  return CAM_KEYS[CAM_KEYS.length - 1];
+}
+
+function render(t) {
+  const c = getCam(t);
+  cam.setAttribute("transform", `translate(${950 - c.cx * c.z}, ${530 - c.cy * c.z}) scale(${c.z})`);
+
+  for (const item of ITEMS) {
+    const p = seg(t, item.start, item.start + item.dur);
+    if (item.mode === "d") {
+      item.node.style.strokeDashoffset = String(1 - eio(p));
+    } else {
+      item.node.style.opacity = String(eo(p));
+    }
+  }
+
+  for (const ex of EXPLODED) {
+    const p = eio(seg(t, ex.start, ex.start + 0.9));
+    const fillP = eo(seg(t, ex.start + 0.45, ex.start + 1.05));
+    const ty = lerp(740, 740 - ex.z, p);
+    ex.g.setAttribute("transform", `matrix(0.94,0.17,-0.34,0.47,320,${ty})`);
+    ex.r.style.strokeDashoffset = String(1 - p);
+    ex.r.style.fillOpacity = String(fillP);
+  }
+}
+
+let playing = true, curT = 0, last = performance.now();
+const scrub = document.getElementById("scrub");
+const timeEl = document.getElementById("time");
+const btn = document.getElementById("toggle");
+
+btn.onclick = () => { playing = !playing; btn.textContent = playing ? "Pause" : "Play"; };
+scrub.oninput = () => { playing = false; btn.textContent = "Play"; curT = parseFloat(scrub.value); render(curT); timeEl.textContent = `${curT.toFixed(2)}s / 10.00s`; };
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (playing) {
+    curT = (curT + dt) % 10;
+    scrub.value = String(curT);
+    timeEl.textContent = `${curT.toFixed(2)}s / 10.00s`;
+  }
+  render(curT);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

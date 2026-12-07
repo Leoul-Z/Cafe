@@ -8,7 +8,20 @@
   }
 
   body {
-    @apply bg-paper text-ink font-body;
+    background-color: #e5dccb;
+    color: #1a3530;
+    font-family: "Poppins", sans-serif;
+  }
+
+  ::selection {
+    background-color: #e3c38e;
+    color: #1a3530;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1a3530;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #e3c38e;
   }
 }
 
@@ -23,62 +36,201 @@
   }
 }
 
-@keyframes badge-in {
-  from {
-    opacity: 0;
-    transform: scale(0.9) rotate(-10deg);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(-6deg);
-  }
-}
-
-@keyframes steam-rise {
-  0%,
-  100% {
-    transform: translateY(0) scaleY(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: translateY(-2.5px) scaleY(1.06);
-    opacity: 1;
-  }
-}
-
 .animate-fade-up {
   animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-fade-up-delay-1 {
-  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+/* Grace Cafe Hero entrance: text rises in, one line after another */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.animate-fade-up-delay-2 {
-  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-2 {
+  animation-delay: 0.12s;
+}
+.rise-3 {
+  animation-delay: 0.24s;
+}
+.rise-4 {
+  animation-delay: 0.36s;
 }
 
-.animate-badge-in {
-  animation: badge-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+/* Photo cards drop in, then float gently */
+@keyframes drop-l {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-5deg);
+  }
 }
 
-.animate-steam {
-  animation: steam-rise 2.6s ease-in-out infinite;
-  transform-origin: center bottom;
+@keyframes drop-r {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(14deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(6deg);
+  }
 }
 
-.animate-steam-delayed {
-  animation: steam-rise 2.6s ease-in-out 0.7s infinite;
-  transform-origin: center bottom;
+@keyframes float-l {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-5deg) translateY(-8px);
+  }
 }
 
+@keyframes float-r {
+  0%,
+  100% {
+    transform: rotate(6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-6px);
+  }
+}
+
+.card-l {
+  animation:
+    drop-l 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both,
+    float-l 6s 1.2s ease-in-out infinite;
+}
+
+.card-r {
+  animation:
+    drop-r 0.9s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+    float-r 7s 1.4s ease-in-out infinite;
+}
+
+/* "Baked fresh" sticker slowly spins */
+@keyframes spin-sticker {
+  from {
+    transform: rotate(12deg);
+  }
+  to {
+    transform: rotate(372deg);
+  }
+}
+
+.sticker {
+  animation: spin-sticker 18s linear infinite;
+}
+
+/* Subtle slow zoom on hero background */
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.11);
+  }
+}
+
+.hero-kenburns {
+  animation: hero-kenburns 24s ease-in-out infinite alternate;
+}
+
+/* Warm radial glow breathing behind hero photos */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+
+/* Smooth page/route entrance */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Sliding ribbon marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 7%,
+    black 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 7%,
+    black 93%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hide native scrollbars on mobile horizontal pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect users who turn off motion */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-fade-up-delay-1,
-  .animate-fade-up-delay-2,
-  .animate-badge-in,
-  .animate-steam,
-  .animate-steam-delayed {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
+    transition: none !important;
   }
 }
