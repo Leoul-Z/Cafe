@@ -10,11 +10,16 @@ export function ShowWaiterBar() {
 
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const combinedAllergens = Array.from(
@@ -94,7 +99,7 @@ export function ShowWaiterBar() {
                 </button>
               </div>
 
-              <div className="flex flex-col gap-4 overflow-y-auto p-5">
+              <div className="flex flex-col gap-4 overflow-y-auto overscroll-contain p-5">
                 {combinedAllergens.length > 0 && (
                   <div className="flex items-start gap-2.5 rounded-2xl border border-[#b45309]/35 bg-[#fef3c7] px-3.5 py-3 text-[#78350f]">
                     <AlertTriangle

@@ -1,4 +1,5 @@
-import { FormEvent, useState } from "react";
+import { ChangeEvent, FormEvent, useState } from "react";
+import { ImagePlus, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { GraceHeader } from "../components/GraceHeader";
 import { useSiteData } from "../context/SiteDataContext";
@@ -6,7 +7,7 @@ import { MenuCategoryId, MenuItem, MenuTag } from "../data/menuData";
 
 type AdminTab = "items" | "categories" | "info";
 const ALL_TAGS: MenuTag[] = ["VEGAN", "VEG", "GF", "ICED"];
-const DEMO_PASSCODE = "grace2026";
+const DEMO_PASSCODE = "12345678";
 const AUTH_SESSION_KEY = "grace_cafe_admin_unlocked";
 
 export function AdminPage() {
@@ -28,7 +29,44 @@ export function AdminPage() {
   const [newName, setNewName] = useState("");
   const [newPrice, setNewPrice] = useState("");
   const [newDesc, setNewDesc] = useState("");
+  const [newImage, setNewImage] = useState("");
+  const [newIngredients, setNewIngredients] = useState("");
+  const [newAllergens, setNewAllergens] = useState("");
   const [newTags, setNewTags] = useState<MenuTag[]>(["VEG"]);
+
+  const parseCsv = (raw: string) =>
+    raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+  const handleImageFile = (
+    e: ChangeEvent<HTMLInputElement>,
+    onLoad: (dataUrl: string) => void
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 600;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        onLoad(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      if (typeof reader.result === "string") {
+        img.src = reader.result;
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  };
 
   // Editing existing item
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -49,6 +87,9 @@ export function AdminPage() {
       name: newName.trim(),
       price: newPrice.trim(),
       description: newDesc.trim() || "Freshly prepared at Grace Cafe.",
+      image: newImage.trim() || undefined,
+      ingredients: parseCsv(newIngredients),
+      allergens: parseCsv(newAllergens),
       tags: newTags,
     };
     const next = data.sections.map((s) =>
@@ -58,6 +99,9 @@ export function AdminPage() {
     setNewName("");
     setNewPrice("");
     setNewDesc("");
+    setNewImage("");
+    setNewIngredients("");
+    setNewAllergens("");
     setNewTags(["VEG"]);
     flashNotice(`Added "${newItem.name}"`);
   };
@@ -330,6 +374,77 @@ export function AdminPage() {
                           }
                           className="rounded-lg border border-[#c9bfa9] px-3 py-2 font-['Poppins'] text-[13px] text-[#1a3530]"
                         />
+                        {/* Edit Image: Upload or URL */}
+                        <div className="flex items-center gap-2.5">
+                          {editDraft.image && (
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[#e5dccb]">
+                              <img
+                                src={editDraft.image}
+                                alt={editDraft.name}
+                                className="h-full w-full object-cover"
+                              />
+                              <button
+                                type="button"
+                                aria-label="Remove image"
+                                onClick={() =>
+                                  setEditDraft({ ...editDraft, image: undefined })
+                                }
+                                className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#1a3530]/85 text-[#f3ede2]"
+                              >
+                                <X className="h-2.5 w-2.5" aria-hidden="true" />
+                              </button>
+                            </div>
+                          )}
+                          <input
+                            value={editDraft.image ?? ""}
+                            onChange={(e) =>
+                              setEditDraft({
+                                ...editDraft,
+                                image: e.target.value || undefined,
+                              })
+                            }
+                            placeholder="Image URL or upload →"
+                            className="min-w-0 flex-1 rounded-lg border border-[#c9bfa9] px-3 py-2 font-['Poppins'] text-[12px] text-[#1a3530]"
+                          />
+                          <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#1a3530] px-3 py-2 font-['Poppins'] text-[11.5px] font-[600] text-[#1a3530] hover:bg-[#1a3530] hover:text-[#f3ede2] transition-colors">
+                            <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Upload</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) =>
+                                handleImageFile(e, (url) =>
+                                  setEditDraft({ ...editDraft, image: url })
+                                )
+                              }
+                            />
+                          </label>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 mobile:grid-cols-1">
+                          <input
+                            value={(editDraft.ingredients ?? []).join(", ")}
+                            onChange={(e) =>
+                              setEditDraft({
+                                ...editDraft,
+                                ingredients: parseCsv(e.target.value),
+                              })
+                            }
+                            placeholder="Ingredients (comma-separated)"
+                            className="rounded-lg border border-[#c9bfa9] px-3 py-2 font-['Poppins'] text-[12px] text-[#1a3530]"
+                          />
+                          <input
+                            value={(editDraft.allergens ?? []).join(", ")}
+                            onChange={(e) =>
+                              setEditDraft({
+                                ...editDraft,
+                                allergens: parseCsv(e.target.value),
+                              })
+                            }
+                            placeholder="Allergens (e.g. Dairy, Gluten)"
+                            className="rounded-lg border border-[#c9bfa9] px-3 py-2 font-['Poppins'] text-[12px] text-[#1a3530]"
+                          />
+                        </div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex gap-1.5">
                             {ALL_TAGS.map((tag) => (
@@ -377,18 +492,27 @@ export function AdminPage() {
                       key={item.id}
                       className="flex items-start justify-between gap-4 border-b border-dotted border-[#c9bfa9] py-3 last:border-b-0"
                     >
-                      <div className="flex flex-col gap-0.5">
-                        <div className="flex items-center gap-2">
-                          <span className="font-['Poppins'] text-[16px] font-[600] text-[#1a3530]">
-                            {item.name}
-                          </span>
-                          <span className="font-['Poppins'] text-[14px] font-[700] text-[#7a521a]">
-                            ETB {item.price}
+                      <div className="flex items-start gap-3">
+                        {item.image && (
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="h-12 w-12 shrink-0 rounded-lg object-cover bg-[#d9d1c0]"
+                          />
+                        )}
+                        <div className="flex flex-col gap-0.5">
+                          <div className="flex items-center gap-2">
+                            <span className="font-['Poppins'] text-[16px] font-[600] text-[#1a3530]">
+                              {item.name}
+                            </span>
+                            <span className="font-['Poppins'] text-[14px] font-[700] text-[#7a521a]">
+                              ETB {item.price}
+                            </span>
+                          </div>
+                          <span className="font-['Poppins'] text-[13px] text-[#3a4a45]">
+                            {item.description}
                           </span>
                         </div>
-                        <span className="font-['Poppins'] text-[13px] text-[#3a4a45]">
-                          {item.description}
-                        </span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <button
@@ -439,6 +563,56 @@ export function AdminPage() {
                   onChange={(e) => setNewDesc(e.target.value)}
                   placeholder="Short description"
                   className="rounded-lg bg-[#f3ede2] px-3.5 py-2.5 font-['Poppins'] text-[13px] text-[#1a3530] placeholder:text-[#5d6b66] outline-none"
+                />
+                {/* Upload or Paste Image URL */}
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <input
+                      value={newImage}
+                      onChange={(e) => setNewImage(e.target.value)}
+                      placeholder="Image URL (optional)"
+                      className="min-w-0 flex-1 rounded-lg bg-[#f3ede2] px-3.5 py-2.5 font-['Poppins'] text-[12.5px] text-[#1a3530] placeholder:text-[#5d6b66] outline-none"
+                    />
+                    <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#e3c38e]/60 px-3 py-2.5 font-['Poppins'] text-[12px] font-[600] text-[#e3c38e] hover:bg-[#e3c38e] hover:text-[#1a3530] transition-colors">
+                      <ImagePlus className="h-4 w-4" aria-hidden="true" />
+                      <span>Photo</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => handleImageFile(e, setNewImage)}
+                      />
+                    </label>
+                  </div>
+                  {newImage && (
+                    <div className="relative h-28 w-full overflow-hidden rounded-xl bg-[#24453f]">
+                      <img
+                        src={newImage}
+                        alt="New item preview"
+                        className="h-full w-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        aria-label="Remove selected image"
+                        onClick={() => setNewImage("")}
+                        className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#1a3530]/85 text-[#f3ede2]"
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+                <input
+                  value={newIngredients}
+                  onChange={(e) => setNewIngredients(e.target.value)}
+                  placeholder="Ingredients (comma-separated)"
+                  className="rounded-lg bg-[#f3ede2] px-3.5 py-2.5 font-['Poppins'] text-[12.5px] text-[#1a3530] placeholder:text-[#5d6b66] outline-none"
+                />
+                <input
+                  value={newAllergens}
+                  onChange={(e) => setNewAllergens(e.target.value)}
+                  placeholder="Allergens (e.g. Dairy, Gluten, Eggs)"
+                  className="rounded-lg bg-[#f3ede2] px-3.5 py-2.5 font-['Poppins'] text-[12.5px] text-[#1a3530] placeholder:text-[#5d6b66] outline-none"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {ALL_TAGS.map((tag) => (

@@ -34,11 +34,16 @@ export function ItemDetailModal({ item, onClose }: ItemDetailModalProps) {
 
   useEffect(() => {
     if (!item) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [item, onClose]);
 
   const existing = item ? getEntry(item.id) : undefined;
@@ -98,7 +103,7 @@ export function ItemDetailModal({ item, onClose }: ItemDetailModalProps) {
               </div>
             )}
 
-            <div className="flex flex-col gap-4 overflow-y-auto p-5">
+            <div className="flex flex-col gap-4 overflow-y-auto overscroll-contain p-5">
               <div className="flex flex-col gap-1">
                 <div className="flex items-start justify-between gap-3">
                   <h2

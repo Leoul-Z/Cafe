@@ -109,7 +109,7 @@ export function MenuSectionList({
               </motion.div>
 
               {/* Menu Item Grid */}
-              <div className="grow shrink-0 basis-0 items-stretch grid grid-cols-2 gap-x-8 gap-y-5 mobile:grid-cols-2 mobile:basis-auto mobile:gap-3 w-full">
+              <div className="grow shrink-0 basis-0 items-stretch grid grid-cols-2 gap-x-8 gap-y-2 mobile:grid-cols-2 mobile:basis-auto mobile:gap-3 w-full">
                 {section.items.map((item, itemIdx) => {
                   const pinned = isPinned(item.id);
                   const entry = getEntry(item.id);
@@ -118,11 +118,11 @@ export function MenuSectionList({
                   return (
                     <motion.div
                       key={item.id}
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: 0.35,
-                        delay: Math.min(itemIdx * 0.035, 0.21),
+                        duration: 0.3,
+                        delay: Math.min(itemIdx * 0.03, 0.18),
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       onClick={() => setActiveItem(item)}
@@ -134,20 +134,20 @@ export function MenuSectionList({
                           setActiveItem(item);
                         }
                       }}
-                      className={`group relative flex flex-row items-start gap-3.5 self-stretch rounded-xl p-2.5 -m-2.5 cursor-pointer transition-all duration-200 mobile:m-0 mobile:flex-col mobile:items-stretch mobile:gap-2 mobile:p-2.5 mobile:rounded-2xl mobile:bg-[#f3ede2] mobile:border mobile:shadow-[0px_6px_18px_0px_rgba(26,53,48,0.07)] ${
+                      className={`group relative flex flex-row items-start gap-3 self-stretch border-b border-[#1a3530]/12 py-3.5 px-2 -mx-2 cursor-pointer transition-colors duration-200 mobile:m-0 mobile:flex-col mobile:items-stretch mobile:gap-2 mobile:p-2.5 mobile:rounded-2xl mobile:bg-[#f3ede2] mobile:border mobile:shadow-none ${
                         pinned
-                          ? "bg-[#f3ede2] ring-1 ring-[#1a3530] mobile:border-[#1a3530]"
-                          : "hover:bg-[#f3ede2]/85 mobile:border-[#d9d1c0]/80"
+                          ? "rounded-xl bg-[#f3ede2] border-transparent ring-1 ring-[#1a3530] mobile:border-[#1a3530]"
+                          : "hover:rounded-xl hover:bg-[#f3ede2]/75 hover:border-transparent mobile:border-[#d9d1c0]/80"
                       }`}
                     >
                       {item.image && (
-                        <div className="relative h-16 w-16 flex-none overflow-hidden rounded-xl bg-[#d9d1c0] mobile:h-28 mobile:w-full">
+                        <div className="relative h-14 w-14 flex-none overflow-hidden rounded-xl bg-[#d9d1c0] mobile:h-24 mobile:w-full">
                           <SmoothImage
                             alt={item.name}
                             src={item.image}
                             className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
                           />
-                          <span className="hidden mobile:inline-block tabular-nums absolute bottom-1.5 right-1.5 rounded-full bg-[#1a3530]/92 px-2 py-0.5 font-['Poppins'] text-[10.5px] font-[700] text-[#e3c38e] backdrop-blur-sm shadow-sm">
+                          <span className="hidden mobile:inline-block tabular-nums absolute bottom-1.5 right-1.5 rounded-full bg-[#1a3530]/92 px-2 py-0.5 font-['Poppins'] text-[10px] font-[700] text-[#e3c38e] backdrop-blur-sm">
                             ETB {item.price}
                           </span>
                           {/* Mobile top-right quick pin */}
@@ -163,7 +163,7 @@ export function MenuSectionList({
                               e.stopPropagation();
                               togglePin(item);
                             }}
-                            className={`hidden mobile:flex absolute top-1.5 right-1.5 h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm transition-colors ${
+                            className={`hidden mobile:flex absolute top-1.5 right-1.5 h-7 w-7 items-center justify-center rounded-full backdrop-blur-sm transition-colors ${
                               pinned
                                 ? "bg-[#1a3530] text-[#e3c38e]"
                                 : "bg-[#f3ede2]/90 text-[#1a3530]"
@@ -178,32 +178,57 @@ export function MenuSectionList({
                         </div>
                       )}
 
-                      <div className="flex w-full flex-1 min-w-0 flex-col items-start gap-1.5 mobile:gap-1">
-                        <div className="flex w-full items-end gap-2 mobile:items-start mobile:justify-between">
-                          <span className="font-['Poppins'] text-[17px] font-[600] leading-[24px] text-[#1a3530] group-hover:text-[#7a521a] transition-colors mobile:text-[13.5px] mobile:leading-[18px] mobile:line-clamp-2">
+                      <div className="flex w-full flex-1 min-w-0 flex-col items-start gap-1">
+                        <div className="flex w-full items-center gap-2 mobile:items-start mobile:justify-between">
+                          <span className="font-['Poppins'] text-[15.5px] font-[600] leading-[21px] text-[#1a3530] mobile:text-[13px] mobile:leading-[17px] mobile:line-clamp-2">
                             {pinned && entry && entry.quantity > 1
                               ? `${entry.quantity}× ${item.name}`
                               : item.name}
                           </span>
-                          <div className="flex items-start grow mb-1.5 border-b-2 border-dotted border-[#b9ae99] mobile:hidden" />
-                          <span className="tabular-nums font-['Poppins'] text-[17px] font-[700] leading-[24px] text-[#1a3530] mobile:hidden">
+                          <div className="flex items-start grow border-b border-dotted border-[#b9ae99] mobile:hidden" />
+                          <span className="tabular-nums font-['Poppins'] text-[15.5px] font-[700] leading-[21px] text-[#1a3530] shrink-0 mobile:hidden">
                             {item.price}
                           </span>
+                          {/* Desktop compact icon-only pin toggle */}
+                          <button
+                            type="button"
+                            aria-label={
+                              pinned
+                                ? `Unpin ${item.name}`
+                                : `Pin ${item.name} to show waiter`
+                            }
+                            aria-pressed={pinned}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              togglePin(item);
+                            }}
+                            className={`mobile:hidden flex h-7 w-7 flex-none items-center justify-center rounded-full transition-colors ${
+                              pinned
+                                ? "bg-[#1a3530] text-[#e3c38e]"
+                                : "text-[#5d6b66] hover:bg-[#1a3530]/10 hover:text-[#1a3530]"
+                            }`}
+                          >
+                            {pinned ? (
+                              <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                            ) : (
+                              <Pin className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                            )}
+                          </button>
                         </div>
 
-                        <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#3a4a45] mobile:text-[11px] mobile:leading-[16px] mobile:line-clamp-2">
+                        <span className="font-['Poppins'] text-[12.5px] font-[400] leading-[18px] text-[#3a4a45] line-clamp-1 mobile:text-[11px] mobile:leading-[15px] mobile:line-clamp-2">
                           {item.description}
                         </span>
 
-                        <div className="flex w-full flex-wrap items-center justify-between gap-1.5 pt-0.5 mobile:mt-auto mobile:pt-1">
-                          <div className="flex flex-wrap items-center gap-1">
+                        {(item.tags.length > 0 || allergenCount > 0) && (
+                          <div className="flex w-full flex-wrap items-center gap-x-2 gap-y-1 pt-0.5 text-[10px] font-['Poppins'] mobile:mt-auto mobile:text-[9px]">
                             {item.tags.map((tag) => (
                               <span
                                 key={tag}
                                 className={
                                   tag === "ICED"
-                                    ? "font-['Poppins'] text-[10px] font-[700] leading-[14px] tracking-[0.08em] text-[#1a3530] rounded-full bg-[#e3c38e] px-2 py-0.5 mobile:text-[9px] mobile:px-1.5"
-                                    : "font-['Poppins'] text-[10px] font-[700] leading-[14px] tracking-[0.08em] text-[#7a521a] rounded-full border border-solid border-[#7a521a] px-2 py-0.5 mobile:text-[9px] mobile:px-1.5"
+                                    ? "font-[700] tracking-[0.06em] text-[#1a3530]"
+                                    : "font-[600] tracking-[0.06em] text-[#7a521a]"
                                 }
                               >
                                 {tag}
@@ -212,7 +237,7 @@ export function MenuSectionList({
                             {allergenCount > 0 && (
                               <span
                                 title={`Contains: ${item.allergens?.join(", ")}`}
-                                className="inline-flex items-center gap-1 rounded-full bg-[#fef3c7] px-2 py-0.5 font-['Poppins'] text-[9.5px] font-[600] text-[#92400e] mobile:text-[9px] mobile:px-1.5"
+                                className="inline-flex items-center gap-1 font-[600] text-[#92400e]"
                               >
                                 <AlertTriangle
                                   className="h-2.5 w-2.5 shrink-0"
@@ -226,39 +251,7 @@ export function MenuSectionList({
                               </span>
                             )}
                           </div>
-
-                          {/* Desktop quick pin button */}
-                          <button
-                            type="button"
-                            aria-label={
-                              pinned
-                                ? `Unpin ${item.name}`
-                                : `Pin ${item.name} to show waiter`
-                            }
-                            aria-pressed={pinned}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              togglePin(item);
-                            }}
-                            className={`mobile:hidden inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-['Poppins'] text-[10.5px] font-[600] transition-colors ${
-                              pinned
-                                ? "bg-[#1a3530] text-[#e3c38e]"
-                                : "border border-[#c9bfa9] bg-[#fcfaf5] text-[#1a3530] hover:border-[#1a3530]"
-                            }`}
-                          >
-                            {pinned ? (
-                              <>
-                                <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-                                <span>Pinned</span>
-                              </>
-                            ) : (
-                              <>
-                                <Pin className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
-                                <span>Pin</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
+                        )}
                       </div>
                     </motion.div>
                   );

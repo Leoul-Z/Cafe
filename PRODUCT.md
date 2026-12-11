@@ -14,7 +14,7 @@ Digital cafe menu, location guide, and lightweight menu-management site for **Gr
 - `/` ([HomePage.tsx](src/pages/HomePage.tsx)): Full-bleed hero, marquee highlights, searchable & filterable menu, interactive tasting card stack (`CafeShowcase`), and footer.
 - `/menu` ([MenuPage.tsx](src/pages/MenuPage.tsx)): Dedicated searchable menu with category filters and `?q=` URL sync.
 - `/visit` ([VisitUsPage.tsx](src/pages/VisitUsPage.tsx)): Live open/closed status (Ethiopian LT), weekly hours, stylized neighborhood map, and contact actions.
-- `/admin` ([AdminPage.tsx](src/pages/AdminPage.tsx)): Passcode-gated menu & cafe info editor (`grace2026`).
+- `/admin` ([AdminPage.tsx](src/pages/AdminPage.tsx)): Passcode-gated menu & cafe info editor (`12345678`).
 
 ## Constraints
 - Preserve all routes (`/`, `/menu`, `/visit`, `/admin`), `SiteDataContext` data flow, and existing public component APIs.
