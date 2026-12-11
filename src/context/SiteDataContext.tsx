@@ -64,16 +64,27 @@ const localizeImage = (url?: string) =>
       )
     : url;
 
+const DEFAULT_ITEM_MAP = new Map(
+  MENU_SECTIONS.flatMap((section) =>
+    section.items.map((item) => [item.id, item])
+  )
+);
+
 const migrateSections = (sections: MenuSection[]): MenuSection[] =>
   sections.map((section) => ({
     ...section,
     image: localizeImage(section.image) ?? section.image,
-    items: section.items.map((item) => ({
-      ...item,
-      name: item.name.replace(/Qeshem Shai/g, "Qesher Tea"),
-      description: item.description.replace(/korarima,\s*/gi, ""),
-      image: localizeImage(item.image),
-    })),
+    items: section.items.map((item) => {
+      const defaults = DEFAULT_ITEM_MAP.get(item.id);
+      return {
+        ...item,
+        name: item.name.replace(/Qeshem Shai/g, "Qesher Tea"),
+        description: item.description.replace(/korarima,\s*/gi, ""),
+        image: localizeImage(item.image),
+        ingredients: item.ingredients ?? defaults?.ingredients ?? [],
+        allergens: item.allergens ?? defaults?.allergens ?? [],
+      };
+    }),
   }));
 
 export function SiteDataProvider({ children }: { children: ReactNode }) {

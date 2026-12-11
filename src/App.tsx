@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { ShowWaiterBar } from "./components/ShowWaiterBar";
+import { PinnedItemsProvider } from "./context/PinnedItemsContext";
 import { SiteDataProvider } from "./context/SiteDataContext";
 import { HomePage } from "./pages/HomePage";
 import { MenuPage } from "./pages/MenuPage";
@@ -45,9 +47,12 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SiteDataProvider>
-        <BrowserRouter>
-          <AnimatedRoutes />
-        </BrowserRouter>
+        <PinnedItemsProvider>
+          <BrowserRouter>
+            <AnimatedRoutes />
+            <ShowWaiterBar />
+          </BrowserRouter>
+        </PinnedItemsProvider>
       </SiteDataProvider>
     </MotionConfig>
   );

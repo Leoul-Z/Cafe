@@ -13,6 +13,8 @@ export interface MenuItem {
   description: string;
   image?: string;
   tags: MenuTag[];
+  ingredients?: string[];
+  allergens?: string[];
 }
 
 export interface MenuSection {
@@ -42,6 +44,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1541167760496-1628856ab772.jpg",
         tags: ["VEGAN"],
+        ingredients: ["Ethiopian espresso", "Steamed oat milk"],
+        allergens: ["Oats (may contain gluten)"],
       },
       {
         id: "caramel-latte",
@@ -52,6 +56,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1572442388796-11668a67e53d.jpg",
         tags: ["VEG"],
+        ingredients: ["Ethiopian espresso", "Whole milk", "Salted caramel syrup", "Sea salt"],
+        allergens: ["Dairy"],
       },
       {
         id: "ceremonial-matcha-latte",
@@ -62,6 +68,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1515823064-d6e0c04616a7.jpg",
         tags: ["VEG", "GF"],
+        ingredients: ["Ceremonial matcha", "Steamed milk", "Cane sugar"],
+        allergens: ["Dairy"],
       },
       {
         id: "buna",
@@ -72,6 +80,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1510591509098-f4fdc6d0ff04.jpg",
         tags: ["VEGAN", "GF"],
+        ingredients: ["Freshly roasted Ethiopian coffee beans", "Filtered water"],
+        allergens: [],
       },
       {
         id: "macchiato",
@@ -82,6 +92,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1514432324607-a09d9b4aefdd.jpg",
         tags: ["VEG"],
+        ingredients: ["Ethiopian espresso", "Foamed milk"],
+        allergens: ["Dairy"],
       },
       {
         id: "iced-latte",
@@ -91,6 +103,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1461023058943-07fcbe16d735.jpg",
         tags: ["VEG", "ICED"],
+        ingredients: ["Ethiopian espresso", "Cold milk", "Ice"],
+        allergens: ["Dairy"],
       },
     ],
   },
@@ -111,6 +125,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1576092768241-dec231879fc3.jpg",
         tags: ["VEGAN", "GF"],
+        ingredients: ["Coffee husks (qesher)", "Cloves", "Cinnamon", "Fresh ginger"],
+        allergens: [],
       },
       {
         id: "hot-chocolate",
@@ -120,6 +136,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1542990253-0d0f5be5f0ed.jpg",
         tags: ["VEG", "GF"],
+        ingredients: ["Dark chocolate", "Steamed milk", "Cocoa powder", "Sugar"],
+        allergens: ["Dairy", "Soy (lecithin)"],
       },
       {
         id: "ginger-lemon-honey",
@@ -129,6 +147,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1544787219-7f47ccb76574.jpg",
         tags: ["VEG", "GF"],
+        ingredients: ["Fresh ginger", "Lemon juice", "Highland honey", "Hot water"],
+        allergens: [],
       },
       {
         id: "ethiopian-spiced-coffee",
@@ -138,6 +158,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1509042239860-f550ce710b93.jpg",
         tags: ["VEGAN", "GF"],
+        ingredients: ["Ethiopian coffee", "Cardamom", "Cinnamon"],
+        allergens: [],
       },
     ],
   },
@@ -158,6 +180,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1546173159-315724a31696.jpg",
         tags: ["VEGAN", "GF", "ICED"],
+        ingredients: ["Fresh mango", "Ripe avocado", "Lime juice", "Ice"],
+        allergens: [],
       },
       {
         id: "fresh-mint-lemonade",
@@ -168,6 +192,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1621263764928-df1444c5e859.jpg",
         tags: ["VEG", "GF", "ICED"],
+        ingredients: ["Fresh lemon juice", "Garden mint", "Highland honey", "Sparkling water"],
+        allergens: [],
       },
       {
         id: "fresh-avocado-juice",
@@ -177,6 +203,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1513558161293-cdaf765ed2fd.jpg",
         tags: ["VEG", "GF"],
+        ingredients: ["Ripe avocado", "Lime juice", "Highland honey", "Filtered water"],
+        allergens: [],
       },
       {
         id: "iced-hibiscus-tea",
@@ -186,6 +214,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1556679343-c7306c1976bc.jpg",
         tags: ["VEGAN", "ICED"],
+        ingredients: ["Dried hibiscus petals", "Orange peel", "Filtered water", "Ice"],
+        allergens: [],
       },
     ],
   },
@@ -206,6 +236,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1578985545062-69928b1d9587.jpg",
         tags: ["VEG"],
+        ingredients: ["Wheat flour", "Cocoa powder", "Dark chocolate", "Butter", "Eggs", "Cream", "Sugar"],
+        allergens: ["Gluten", "Dairy", "Eggs", "Soy"],
       },
       {
         id: "raspberry-cream-cake",
@@ -216,6 +248,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1565958011703-44f9829ba187.jpg",
         tags: ["VEG"],
+        ingredients: ["Wheat flour", "Fresh raspberries", "Whipped cream", "Eggs", "Vanilla", "Sugar"],
+        allergens: ["Gluten", "Dairy", "Eggs"],
       },
       {
         id: "carrot-cake",
@@ -226,6 +260,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1621303837174-89787a7d4729.jpg",
         tags: ["VEG"],
+        ingredients: ["Wheat flour", "Fresh carrots", "Walnuts", "Cream cheese", "Eggs", "Cinnamon", "Sugar"],
+        allergens: ["Gluten", "Dairy", "Eggs", "Tree Nuts (walnuts)"],
       },
       {
         id: "banana-bread",
@@ -236,6 +272,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         image:
           "/images/unsplash/photo-1555507036-ab1f4038808a.jpg",
         tags: ["VEG"],
+        ingredients: ["Ripe bananas", "Wheat flour", "Butter", "Eggs", "Brown sugar", "Cinnamon"],
+        allergens: ["Gluten", "Dairy", "Eggs"],
       },
     ],
   },
