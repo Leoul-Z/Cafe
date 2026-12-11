@@ -187,7 +187,7 @@ export function GraceFooter() {
                           scale: 0.85,
                           opacity: 0,
                         }}
-                        transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
+                        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
                       >
                         <Send className="h-3.5 w-3.5" aria-hidden="true" />
                       </motion.span>
