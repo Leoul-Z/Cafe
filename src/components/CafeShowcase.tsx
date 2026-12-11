@@ -56,7 +56,7 @@ export function CafeShowcase({
             Roasted in small batches. Baked before dawn.
           </h2>
           <p className="max-w-[430px] font-['Poppins'] text-[15px] leading-[26px] text-[#d9d1c0]">
-            Every cup starts with single-origin Ethiopian beans and every slice
+            Every cup starts with single origin Ethiopian beans and every slice
             comes straight from our morning oven. Swipe or tap the card to see
             today’s favorites.
           </p>

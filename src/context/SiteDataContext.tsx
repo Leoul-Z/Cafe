@@ -25,7 +25,7 @@ export interface SiteData {
 const DEFAULT_INFO: SiteInfo = {
   cafeName: "Grace Cafe",
   heroSubtitle:
-    "Ethiopian lattes, buna, spiced shai, iced spris and fresh cake slices — all in ETB.",
+    "Ethiopian lattes, buna, spiced shai, iced spris and fresh cake slices, all in ETB.",
   phone: "+251 11 667 4290",
   weekdayHours: "Mon–Fri 1:00–1:00 LT",
   weekendHours: "Sat–Sun 2:00–12:00 LT",
@@ -98,7 +98,13 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
           ? migrateSections(parsed.sections)
           : DEFAULT_SITE_DATA.sections,
         info: parsed.info
-          ? { ...DEFAULT_INFO, ...parsed.info }
+          ? {
+              ...DEFAULT_INFO,
+              ...parsed.info,
+              heroSubtitle: parsed.info.heroSubtitle
+                ? parsed.info.heroSubtitle.replace(/\s*—\s*all in ETB/g, ", all in ETB")
+                : DEFAULT_INFO.heroSubtitle,
+            }
           : DEFAULT_INFO,
       };
     } catch {

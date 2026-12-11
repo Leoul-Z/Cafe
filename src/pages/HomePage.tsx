@@ -175,12 +175,6 @@ export function HomePage() {
 
         <div className="flex w-full max-w-[1440px] items-center md:justify-between gap-8 xl:gap-12 px-12 pt-2 pb-10 grow relative mobile:flex-col mobile:items-start mobile:justify-center mobile:gap-6 mobile:px-5 mobile:pt-2 mobile:pb-4">
           <div className="flex min-w-0 flex-1 flex-col items-start gap-5 mobile:flex-none mobile:gap-3 mobile:w-full">
-            <div className="hidden mobile:inline-flex items-center gap-2 rounded-full border border-[#e3c38e]/35 bg-[#24453f]/80 px-3 py-1 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#e3c38e]" />
-              <span className="font-['Poppins'] text-[10px] font-[600] tracking-[0.18em] text-[#e3c38e]">
-                ESPRESSO &amp; BAKERY · ADDIS ABABA
-              </span>
-            </div>
             <motion.span
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
